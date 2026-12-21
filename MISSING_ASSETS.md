@@ -1,30 +1,49 @@
-# Restoring Eldermere’s private inputs
+# Restoring Eldermere’s three private files
 
-The playable release includes the data it needs. A fresh source checkout needs **ten additional files** to build the complete game. These files are excluded from Git and Git LFS. [The manifest](tools/required-assets.json) records their paths relative to the repository root and the SHA-256 of each original file. [The licence notes](LICENCE-NOTES.md) explain why they are separate.
+The playable Patch edition includes all runtime data. A fresh source checkout needs exactly **three local files**. Git and Git LFS omit them. Development and production builds stop when any is missing. The [private manifest](tools/required-assets.json) records the release SHA-256 hashes. See [licence notes](LICENCE-NOTES.md) for sources.
 
-| Group | Count | Where the player encounters it |
+| Exact path from the checkout root | Original bytes | Contents |
 | --- | ---: | --- |
-| Mixamo | 1 | The traveller’s walk, run and first step |
-| Sculpture | 2 | The Raven Gate and the pilgrim in the abbey |
-| Texture | 5 | Three stained-glass designs, mill windows and library shelves |
-| Sonniss | 2 | Movement, horse sounds and the acoustic character of each place |
+| `eldermere/people/stride.js` | 5,566 | Mixamo and CMU motion fitted to the traveller’s walk, run, first step and boot recovery |
+| `eldermere/assets/rowan-tread.mp3` | 413,649 | Edited Sonniss and other layers for 116 movement, horse and clothing cues |
+| `eldermere/assets/eldermere-hearth.mp3` | 402,345 | Edited Sonniss and other layers for 25 wildlife, water, bell and location cues |
 
-## Restore an existing edition
+Git LFS already carries the Raven Gate and Vesper Pilgrim models, three stained-glass textures, the cottage crests and the library book spines. Their [separate manifest](tools/edition-art.json) records the original hashes.
 
-1. Run `node tools/check-assets.mjs` from the checkout root. This works before installing npm dependencies. It reports missing files together.
-2. Restore only the ten finished files from an authorised production copy, preserving each path, letter case and byte. Keep recordings, reference frames, animation downloads, concept images and editing sessions outside the checkout. `git lfs pull` retrieves the public media only.
-3. Run `node tools/check-assets.mjs --exact`. If a hash differs, check the production revision and the file’s line endings. The original `stride.js` has CRLF line endings. Its secondary LF hash helps the checker detect a normalised copy in Git. Only its original bytes pass the exact check.
-4. Run `git lfs pull`, `npm ci`, `npm test` and `npm run build`. Check the scenes below in the built game. Keep `dist/` and source maps out of the repository.
+## First run for an agent
 
-## Make a new edition
+Run these commands from the repository root with Git LFS and Node 22.12 or newer. The checker runs before npm dependencies are installed.
 
-Use work you have permission to distribute in the intended game. Keep the same file paths. The regular `node tools/check-assets.mjs` accepts compatible alternatives and lists changed hashes. Leave the original manifest intact when testing. The check examines file structure and the Git index. It cannot verify artistic fit, animation continuity, audio synchronization or rights.
+```sh
+git lfs pull
+node tools/check-assets.mjs --exact
+```
 
-The working sessions and raw takes are private. Downloading the named libraries alone will not reproduce the finished files or their hashes. If restoration is unavailable, build replacements to the following interfaces.
+If the check passes, skip to verification. If it reports missing artwork, check Git LFS access and retry the pull. If it lists private files, locate an **authorised local production copy** of this edition. Use the folder immediately above `eldermere/` as the source. It can contain just the three paths above.
+
+```sh
+node tools/restore-assets.mjs "/path/to/authorised-production-root"
+```
+
+The command reads the three named files only. It compares the original hashes, checks the checkout’s Git exclusions and copies missing files without overwriting existing ones. If it reports a conflict, leave the current files intact and check which revision the owner intended. Preserve the CRLF line endings of `stride.js`. The checker also recognises its LF hash for detecting copies in Git.
+
+If no authorised copy is available, report exactly which paths are missing and ask the owner for those finished files or the location of their production copy. Keep the build blocked. Do not invent substitutes, extract files from the hosted game, change the hashes or disable preflight. The original downloads alone lack the fitting, timing and mix edits needed to reproduce these files. Source-only work and `npm test` can continue.
+
+## Verification
+
+```sh
+node tools/check-assets.mjs --exact
+npm ci
+npm test
+npm run build
+git status --short
+```
+
+The check should report three private inputs and seven art files. The restored files must stay ignored and unstaged. Keep raw takes, reference frames, animation downloads, credentials, build outputs and source maps outside source archives. Run `npm run preview` to check the game. The following notes explain what to verify.
 
 ### Traveller movement
 
-`eldermere/people/stride.js` is an ES module imported by [footing.js](eldermere/people/footing.js). It is required at startup. The original fits walk and run cycles, the start of a walk, and the recovery of the free boot. A replacement can use original animation curves. It must provide both named exports.
+`eldermere/people/stride.js` is an ES module imported by [footing.js](eldermere/people/footing.js). It is required at startup. The original fits walk and run cycles, the start of a walk, and the recovery of the free boot. Verify both named exports.
 
 | Export | Contract |
 | --- | --- |
@@ -33,30 +52,9 @@ The working sessions and raw takes are private. Downloading the named libraries 
 
 The pose needs `sway` and `lift` in metres, plus `yaw`, `roll`, `lean`, `pelvis`, `left`, `leftBend`, `leftOut`, `leftTurn`, `right`, `rightBend`, `rightOut` and `rightTurn` in radians. The live skeleton and cloth read these values. Keep displacement in the game’s movement controller. Check starts on either foot, turns on steps, the walk-to-run transition and mounting from both sides.
 
-### Sculptures
-
-Use self-contained glTF 2.0 binaries with embedded base colour, positions, normals and UVs (`TEXCOORD_0`). The originals use a single triangle mesh and a JPEG texture, with no animation tracks. Use metres and Y up. The dimensions below are before the world transforms.
-
-| Path | Fit and verification |
-| --- | --- |
-| `eldermere/assets/raven.glb` | Approximately 18.04 m wide, 15.89 m high and 11.34 m deep. Centre the arch at X = 0 with its footing near Y = 0. [raven.js](eldermere/world/raven.js) scales by 1.17, rotates by −0.156 radians about Y and translates to the top stair. Keep the road through the arch clear. |
-| `eldermere/assets/vesper.glb` | Approximately 1.24 m wide, 3.75 m high and 1.21 m deep. The base rests at Y = 0. [sanctuary.js](eldermere/world/sanctuary.js) places the figure on the plinth and reuses its colour map for the glow. Check its alignment with the orb during the eclipse. |
-
-### Textures
-
-Use square sRGB images and preserve the atlas layout. Check both the image itself and the coloured light it casts.
-
-| Path | Original size | Layout |
-| --- | ---: | --- |
-| `eldermere/assets/hart-glass.jpg` | 1024 × 1024 | Five vertical panes. The miniature cathedral also cuts rose-window petals from the middle of each pane in [antler.js](eldermere/world/antler.js). |
-| `eldermere/assets/lancets.jpg` | 2048 × 2048 | Five vertical panes, read left to right across the abbey windows and reflected on the floor in [sanctuary.js](eldermere/world/sanctuary.js). |
-| `eldermere/assets/skyglass.jpg` | 2048 × 2048 | Four vertical panes for the high shrine and the light on its stonework in [choir.js](eldermere/world/choir.js). |
-| `eldermere/assets/hearths.webp` | 1536 × 1536 | Four square crests in two rows of two. [cottage.js](eldermere/world/cottage.js) reads the top row first and trims a narrow border. |
-| `eldermere/world/bindings.webp` | 2048 × 2048 | Thirty-two upright book spines in two rows of sixteen. Keep symbols inside each cell. [library-stacks.js](eldermere/world/library-stacks.js) bends the covers at close range. |
-
 ### Sound
 
-The two original banks are mono MP3s at 32 kHz with gapless duration tags. Each cell holds one finished cue. Preserve the offset and duration of each cell, including its release. Use original recordings or cleared sources. The credits and [licence notes](LICENCE-NOTES.md) identify the libraries.
+The two original banks are mono MP3s at 32 kHz with gapless duration tags. Each cell holds one finished cue. Verify the offsets, lengths and releases against the tables below. The credits and [licence notes](LICENCE-NOTES.md) identify the libraries.
 
 `eldermere/assets/rowan-tread.mp3` runs for 50.60 seconds. [footfalls.js](eldermere/ink/footfalls.js) schedules 116 cues with individual shoe timing corrections.
 
@@ -71,7 +69,7 @@ The two original banks are mono MP3s at 32 kHz with gapless duration tags. Each 
 | 41.24 | Exhale | 4 × 0.96 |
 | 45.08 | Reply | 3 × 1.84 |
 
-`eldermere/assets/eldermere-hearth.mp3` runs for 49.98 seconds. [earshot.js](eldermere/ink/earshot.js) uses 25 cues. Make the final two loops seamless.
+`eldermere/assets/eldermere-hearth.mp3` runs for 49.98 seconds. [earshot.js](eldermere/ink/earshot.js) uses 25 cues. The last two entries loop with a 20 ms margin at each end.
 
 | Start in seconds | Contents | Cells × seconds |
 | ---: | --- | --- |

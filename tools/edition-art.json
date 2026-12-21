@@ -1,0 +1,37 @@
+[
+  {
+    "path": "eldermere/assets/hart-glass.jpg",
+    "group": "Texture",
+    "sha256": "fd4dade96cd15835a99cf05027f36e91392ec9e4658a7766e1e0c48fb001e485"
+  },
+  {
+    "path": "eldermere/assets/hearths.webp",
+    "group": "Texture",
+    "sha256": "5ec4c05e576fcf2d5a8d707fb8287434e6268459e881de5801c2095a8aa05511"
+  },
+  {
+    "path": "eldermere/assets/lancets.jpg",
+    "group": "Texture",
+    "sha256": "f310530efd25ef2cd0665e76b00ed38d17111b537ab5484b20389b9c56b88696"
+  },
+  {
+    "path": "eldermere/assets/raven.glb",
+    "group": "Sculpture",
+    "sha256": "f3fcc21130a8c892d9598b94e52534f358899de2a4d8db0e2e88db263243831c"
+  },
+  {
+    "path": "eldermere/assets/skyglass.jpg",
+    "group": "Texture",
+    "sha256": "af1d345bfe240e94241861599a2976f8af2fa7e81c9b28328e69c0d00d04c00d"
+  },
+  {
+    "path": "eldermere/assets/vesper.glb",
+    "group": "Sculpture",
+    "sha256": "ea846774b71982bf30307e21460c3f54d3d66334a59048c32b1f7cca48667311"
+  },
+  {
+    "path": "eldermere/world/bindings.webp",
+    "group": "Texture",
+    "sha256": "be24e992026836b87302b56dcd9b5d3ec051abaf6a203e5b67c112be912e2ba8"
+  }
+]

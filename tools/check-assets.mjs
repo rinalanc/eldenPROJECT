@@ -6,23 +6,34 @@ import { fileURLToPath } from 'node:url'
 
 const here=fileURLToPath(import.meta.url)
 export const root=resolve(dirname(here),'..')
-export const manifest=JSON.parse(readFileSync(join(root,'tools/required-assets.json'),'utf8'))
+const readList=name=>{
+  const items=JSON.parse(readFileSync(join(root,'tools',name),'utf8'))
+  if(!Array.isArray(items)||!items.length)throw Error('Empty tools/'+name)
+  return items
+}
+export const privateInputs=readList('required-assets.json')
+export const artwork=readList('edition-art.json')
+// Keep the release pack byte-for-byte stable regardless of source location.
+export const manifest=[...artwork,...privateInputs].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0)
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
 const lower=path=>path.replaceAll('\\','/').toLowerCase()
-const restricted=new Set(), hashes=new Set()
-if(!Array.isArray(manifest)||!manifest.length)throw Error('Empty tools/required-assets.json')
+const restricted=new Set(privateInputs.map(({path})=>path))
+const hashes=new Set(), seen=new Set()
 for(const {path,sha256,lfSha256} of manifest) {
   if(!/^eldermere\/(assets|people|world)\/[a-z][a-z0-9-]*\.(mp3|glb|jpg|webp|js)$/.test(path)
-    ||restricted.has(path)||!/^[0-9a-f]{64}$/.test(sha256)
-    ||lfSha256&&!/^[0-9a-f]{64}$/.test(lfSha256))throw Error('Invalid path or hash in tools/required-assets.json')
-  restricted.add(path)
+    ||seen.has(path)||!/^[0-9a-f]{64}$/.test(sha256)
+    ||lfSha256&&!/^[0-9a-f]{64}$/.test(lfSha256))throw Error('Invalid or duplicate asset path or hash')
+  seen.add(path)
+  if(!restricted.has(path)){
+    if(!/\.(?:glb|jpg|webp)$/.test(path))throw Error('Invalid source illustration '+path)
+    continue
+  }
   hashes.add(sha256)
   if(lfSha256)hashes.add(lfSha256)
 }
 
-// Refuse links at any depth under the checkout. Only these ten finished
-// inputs belong here. A missing file and an unresolved pointer differ.
-function localBytes(dir,path) {
+// Reject links at any depth. Distinguish absent local files from LFS pointers.
+export function localBytes(dir,path) {
   let file=dir
   for(const name of path.split('/')){
     file=join(file,name)
@@ -98,7 +109,7 @@ export function checkIndex(dir=root) {
   const git=(args,input)=>execFileSync('git',args,{cwd:dir,input,maxBuffer:256*1024*1024,windowsHide:true})
   const files=git(['ls-files','--stage','-z']).toString().split('\0').filter(Boolean)
   const banned=new Set(hashes),suspect=new Set(),objects=new Map()
-  for(const {path} of manifest){
+  for(const {path} of privateInputs){
     const b=localBytes(dir,path)
     if(!b?.length)continue
     banned.add(digest(b))
@@ -131,25 +142,27 @@ export function checkIndex(dir=root) {
 }
 
 export function preflight({dir=root,index=true,exact=false,quiet=false}={}) {
-  const missing=[],bad=[],changed=[]
+  const missing=[],missingArt=[],bad=[],changed=[]
   for(const {path,group,sha256} of manifest){
     const b=localBytes(dir,path)
-    if(b===null)missing.push(group+' / '+path)
+    if(!restricted.has(path)&&(b===null||b.toString('utf8',0,50).startsWith('version https://git-lfs.github.com/')))missingArt.push(path)
+    else if(b===null)missing.push(group+' / '+path)
     else if(!valid(path,b))bad.push(path)
     else if(digest(b)!==sha256)changed.push(path)
   }
   const staged=index?checkIndex(dir):[]
   const issues=[
     [missing,'Missing required local inputs'],
+    [missingArt,'Missing artwork from Git LFS. Run git lfs pull'],
     [bad,'Broken files, links or unhydrated pointers'],
     [staged,'Remove these private files, copies or links from the Git index'],
     [exact?changed:[],'Release inputs differ from the audited originals']
   ].filter(([list])=>list.length)
   if(issues.length)throw Error('Eldermere preflight stopped.\n'+issues.map(([list,title])=>title+'\n  '+list.join('\n  ')).join('\n')+
-    '\nRead MISSING_ASSETS.md for restoration and replacement instructions.')
+    '\nRead MISSING_ASSETS.md for exact restoration instructions.')
   if(!quiet){
     if(changed.length)console.warn('Using alternate inputs. Check permissions and test in game.\n  '+changed.join('\n  '))
-    console.log('Eldermere • '+manifest.length+' private inputs present.'+(index&&existsSync(join(dir,'.git'))?' Git index checked.':''))
+    console.log('Eldermere • '+privateInputs.length+' private inputs and '+artwork.length+' art files present.'+(index&&existsSync(join(dir,'.git'))?' Git index checked.':''))
   }
   return {changed}
 }

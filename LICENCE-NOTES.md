@@ -1,6 +1,6 @@
 # Eldermere licence notes
 
-The [project licence](LICENSE) covers the maker’s original work on [Patch](https://patch.gg/terms). Third-party material keeps its own terms. Use the [credits](Credits.md) with this inventory. The [restoration guide](MISSING_ASSETS.md) describes the ten files supplied only to the build.
+The [project licence](LICENSE) covers the maker’s original work on [Patch](https://patch.gg/terms). Third-party material keeps its own terms. Use the [credits](Credits.md) with this inventory. The [restoration guide](MISSING_ASSETS.md) describes the three private files supplied to the build.
 
 ## Private inputs
 
@@ -10,10 +10,6 @@ Keep these inputs out of Git, Git LFS and source archives. Deliver their runtime
 | --- | --- |
 | `eldermere/people/stride.js` | A fitted movement sampler based on [Adobe Mixamo](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html) walks, running and Start Walking, together with CMU studies. The [Mixamo guidance](https://community.adobe.com/questions-696/mixamo-faq-licensing-royalties-ownership-eula-and-tos-589400) distinguishes game use from redistributing animation files. Keep the combined curves private. The project’s live foot placement, terrain response, saddle choreography and clothing remain in source. |
 | `eldermere/assets/rowan-tread.mp3` and `eldermere/assets/eldermere-hearth.mp3` | Edited cue sheets incorporating [Sonniss GameAudioGDC](https://sonniss.com/gameaudiogdc/) takes. Follow the [bundle licence](https://sonniss.com/gdc-bundle-license/). Keep the sounds integrated in the game. Do not share the banks as sound effects or use these recordings for AI development or training without the required permission. |
-| `eldermere/assets/raven.glb` and `eldermere/assets/vesper.glb` | The Raven Gate and Vesper Pilgrim began as studies using supplied reference frames with Nano Banana 3 via [fal](https://fal.ai/terms). [Meshy 7.5](https://fal.ai/models/meshy/v7.5/image-to-3d) produced the initial meshes. Blender and glTF Transform prepared the fitted, textured sculptures. Neither contains animation. |
-| `eldermere/assets/hart-glass.jpg`, `lancets.jpg`, `skyglass.jpg`, `hearths.webp` and `eldermere/world/bindings.webp` | Stained glass, cottage crests and book spines prepared from Nano Banana 3 studies using supplied frames. These atlases have been fitted to the game’s architecture and lighting. |
-
-The frame-based studies draw on [Thaddeus Viel’s visual work](https://www.instagram.com/p/DXXPg8kFHxQ/). The source posts, images, audio and prompts stay outside both the game and its source repository. Permission to publish the resulting two sculptures and five textures as reusable source assets has not been established. Keep them private unless cleared or replaced. See [Meshy’s guidance on reference rights](https://help.meshy.ai/en/articles/16102098-can-i-use-meshy-assets-commercially). Confirm rights separately for any planned public distribution.
 
 ### Motion acknowledgement
 
@@ -41,12 +37,37 @@ The following files are part of the source edition. Git LFS stores the binary me
 
 | Files | Origin |
 | --- | --- |
+| `eldermere/assets/raven.glb` and `eldermere/assets/vesper.glb` | The Raven Gate and Vesper Pilgrim began as studies using supplied reference frames with Nano Banana 3 via [fal](https://fal.ai/terms). [Meshy 7.5](https://fal.ai/models/meshy/v7.5/image-to-3d) produced the initial meshes. Blender and glTF Transform prepared the fitted, textured sculptures. Neither contains animation. |
+| `eldermere/assets/hart-glass.jpg`, `lancets.jpg`, `skyglass.jpg`, `hearths.webp` and `eldermere/world/bindings.webp` | Stained glass, cottage crests and book spines prepared from Nano Banana 3 studies using supplied frames. These atlases have been fitted to the game’s architecture and lighting. |
 | `eldermere/assets/listener.glb` | The Listener, a procedural sculpture made for the capital. Its stone and horn geometry carry vertex colours. |
 | `eldermere/assets/votive.glb` and `eldermere/people/rowan-bay.bin` | The traveller and Rowan were developed from two original concept images generated for this game. Meshy 7.5 supplied initial surfaces. The traveller uses a custom fitted skin with no animation clips. Rowan’s packed torso combines fitted geometry and joint weights with the game’s live limbs, crest, tail, hooves and tack. |
 | `eldermere/assets/compass.jpg` | A celestial dial study generated with Nano Banana 3 via fal, cropped and resized for the Armillary. |
 | `eldermere/assets/dawn.jpg`, `eldermere/ink/{openings,map-plates,panel,slip}/` and `eldermere/shell/front/watching-sky.webp` | In-game views prepared for loading, navigation, the chapter pages and the opening screen. |
 | `eldermere/world/south/moon-basin.webp` and `eldermere/library/maple.json` | Procedural lunar relief and branching data for the library’s tree. |
 | `eldermere/shell/seal.svg` | A drawn eye emblem for the interface. |
+
+The two sculptures and five texture atlases use [Thaddeus Viel’s work](https://www.instagram.com/p/DXXPg8kFHxQ/) as visual reference. Git LFS contains the finished game art. Original posts, reference images, Instagram audio and prompts remain outside the repository and the game. The [art manifest](tools/edition-art.json) identifies the finished files.
+
+### Sculptures
+
+Use self-contained glTF 2.0 binaries with embedded base colour, positions, normals and UVs (`TEXCOORD_0`). The originals use a single triangle mesh and a JPEG texture, with no animation tracks. Use metres and Y up. The dimensions below are before the world transforms.
+
+| Path | Fit and verification |
+| --- | --- |
+| `eldermere/assets/raven.glb` | Approximately 18.04 m wide, 15.89 m high and 11.34 m deep. Centre the arch at X = 0 with its footing near Y = 0. [raven.js](eldermere/world/raven.js) scales by 1.17, rotates by −0.156 radians about Y and translates to the top stair. Keep the road through the arch clear. |
+| `eldermere/assets/vesper.glb` | Approximately 1.24 m wide, 3.75 m high and 1.21 m deep. The base rests at Y = 0. [sanctuary.js](eldermere/world/sanctuary.js) places the figure on the plinth and reuses its colour map for the glow. Check its alignment with the orb during the eclipse. |
+
+### Textures
+
+Use square sRGB images and preserve the atlas layout. Check both the image itself and the coloured light it casts.
+
+| Path | Original size | Layout |
+| --- | ---: | --- |
+| `eldermere/assets/hart-glass.jpg` | 1024 × 1024 | Five vertical panes. The miniature cathedral also cuts rose-window petals from the middle of each pane in [antler.js](eldermere/world/antler.js). |
+| `eldermere/assets/lancets.jpg` | 2048 × 2048 | Five vertical panes, read left to right across the abbey windows and reflected on the floor in [sanctuary.js](eldermere/world/sanctuary.js). |
+| `eldermere/assets/skyglass.jpg` | 2048 × 2048 | Four vertical panes for the high shrine and the light on its stonework in [choir.js](eldermere/world/choir.js). |
+| `eldermere/assets/hearths.webp` | 1536 × 1536 | Four square crests in two rows of two. [cottage.js](eldermere/world/cottage.js) reads the top row first and trims a narrow border. |
+| `eldermere/world/bindings.webp` | 2048 × 2048 | Thirty-two upright book spines in two rows of sixteen. Keep symbols inside each cell. [library-stacks.js](eldermere/world/library-stacks.js) bends the covers at close range. |
 
 ## Recording credits for the source edition
 

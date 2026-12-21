@@ -4,10 +4,10 @@ This is a single-player browser game for [Patch](https://patch.gg). `pch` is Pat
 
 ## First run from a clone
 
-1. Read [MISSING_ASSETS.md](MISSING_ASSETS.md) and [LICENCE-NOTES.md](LICENCE-NOTES.md). The playable release includes runtime data for **ten private inputs**. Git and Git LFS omit the movement sampler, two sound banks, two sculptures and five texture atlases.
-2. Run `node tools/check-assets.mjs` from the checkout root. It works without installed npm packages. Restore only the finished files from an authorised copy, or fit cleared substitutes at the [listed paths](tools/required-assets.json). If inputs are unavailable, identify the missing files and continue any independent work. Keep the checker and the original hashes intact.
-3. For the original edition, run `node tools/check-assets.mjs --exact`. For an edition with replacements, use the regular check and review changed hashes. Run `git lfs pull` for the checked-in binary assets, `npm ci` for dependencies, `npm test` and `npm run build`.
-4. Use `npm run dev` while editing. Use `npm run preview` to inspect the built game. Patch serves only the release directory from the game’s own origin. Keep fonts, media and runtime code local.
+1. Read [MISSING_ASSETS.md](MISSING_ASSETS.md) and [LICENCE-NOTES.md](LICENCE-NOTES.md). Git LFS supplies the finished art. The three private inputs are the traveller’s movement sampler and two sound banks.
+2. Run `git lfs pull` and `node tools/check-assets.mjs --exact`. The checker works before installing npm packages. For an authorised local production copy, run `node tools/restore-assets.mjs "/path/to/authorised-production-root"` using the directory containing `eldermere/`. Verify with the exact check again.
+3. If the inputs are unavailable, list the missing paths and ask the owner for the authorised production folder. Leave the build blocked. Do not generate substitutes, extract the playable edition, modify the hashes or bypass checks. Continue independent work such as `npm ci` and `npm test`.
+4. When restored, run `npm ci`, `npm test` and `npm run build`. Use `npm run dev` while editing and `npm run preview` to inspect the built game. Patch serves only the release directory from the game’s own origin. Keep fonts, media and runtime code local.
 
 ## Project map
 

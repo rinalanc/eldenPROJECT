@@ -86,6 +86,15 @@ refs/
 !/eldermere/ink/panel/traveller.webp
 !/eldermere/shell/front/watching-sky.webp
 
+# Finished sculptures and texture atlases
+!/eldermere/assets/hart-glass.jpg
+!/eldermere/assets/hearths.webp
+!/eldermere/assets/lancets.jpg
+!/eldermere/assets/raven.glb
+!/eldermere/assets/skyglass.jpg
+!/eldermere/assets/vesper.glb
+!/eldermere/world/bindings.webp
+
 # Original and CC0 sound edits
 !/eldermere/assets/firelight.mp3
 !/eldermere/assets/mill.mp3
@@ -98,12 +107,5 @@ refs/
 # Keep these last. The preflight also scans staged blobs and LFS pointers.
 **/stride.js.*
 /eldermere/assets/eldermere-hearth.mp3
-/eldermere/assets/hart-glass.jpg
-/eldermere/assets/hearths.webp
-/eldermere/assets/lancets.jpg
-/eldermere/assets/raven.glb
 /eldermere/assets/rowan-tread.mp3
-/eldermere/assets/skyglass.jpg
-/eldermere/assets/vesper.glb
 /eldermere/people/stride.js
-/eldermere/world/bindings.webp

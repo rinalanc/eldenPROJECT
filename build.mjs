@@ -32,7 +32,7 @@ for(const f of files){
   bytes+=b.length
   const digest=hash(b)
   if(skip.has(digest)||/\.(?:map|blend|wav|bvh|fbx|pem|env|psd|ts|mov|mp4)$/i.test(f.name))
-    throw Error('Private input or source material in build '+f.name)
+    throw Error('Unpacked edition input or source material in build '+f.name)
   if(digest===data)packs++
   if(/\.(?:js|css|html)$/i.test(f.name)&&/(?:127\.0\.0\.1|localhost:\d|window\.eldermere|\.recordingBus|codex-clipboard|C:\\+Users\\+|fal_sk_)/i.test(b.toString()))
     throw Error('Development reference in '+f.name)

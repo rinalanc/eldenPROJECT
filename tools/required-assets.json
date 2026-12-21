@@ -5,49 +5,14 @@
     "sha256": "79f0989240ade84f7cf25d67ba6db1ef06cf3d369da730c348d92bc86686b9da"
   },
   {
-    "path": "eldermere/assets/hart-glass.jpg",
-    "group": "Texture",
-    "sha256": "fd4dade96cd15835a99cf05027f36e91392ec9e4658a7766e1e0c48fb001e485"
-  },
-  {
-    "path": "eldermere/assets/hearths.webp",
-    "group": "Texture",
-    "sha256": "5ec4c05e576fcf2d5a8d707fb8287434e6268459e881de5801c2095a8aa05511"
-  },
-  {
-    "path": "eldermere/assets/lancets.jpg",
-    "group": "Texture",
-    "sha256": "f310530efd25ef2cd0665e76b00ed38d17111b537ab5484b20389b9c56b88696"
-  },
-  {
-    "path": "eldermere/assets/raven.glb",
-    "group": "Sculpture",
-    "sha256": "f3fcc21130a8c892d9598b94e52534f358899de2a4d8db0e2e88db263243831c"
-  },
-  {
     "path": "eldermere/assets/rowan-tread.mp3",
     "group": "Sonniss",
     "sha256": "a903c8ad10b6c8acddfa3ddaed84f42a73a89864aa840fb500a75462d1941a43"
-  },
-  {
-    "path": "eldermere/assets/skyglass.jpg",
-    "group": "Texture",
-    "sha256": "af1d345bfe240e94241861599a2976f8af2fa7e81c9b28328e69c0d00d04c00d"
-  },
-  {
-    "path": "eldermere/assets/vesper.glb",
-    "group": "Sculpture",
-    "sha256": "ea846774b71982bf30307e21460c3f54d3d66334a59048c32b1f7cca48667311"
   },
   {
     "path": "eldermere/people/stride.js",
     "group": "Mixamo",
     "sha256": "67f56fc667807b3e82247712ebb0ad0af0edd43236cf62f82bb95cefd9afb223",
     "lfSha256": "58b7aaf8f07794bc99ad880de1f94620b5ffa2762241b7ac748928e78a39d2b1"
-  },
-  {
-    "path": "eldermere/world/bindings.webp",
-    "group": "Texture",
-    "sha256": "be24e992026836b87302b56dcd9b5d3ec051abaf6a203e5b67c112be912e2ba8"
   }
 ]

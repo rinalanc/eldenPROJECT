@@ -39,11 +39,14 @@ The journal, a safe return point and preferences save locally in this browser wh
 
 Enable hardware acceleration and WebGL 2. Try **Auto** first. On slower hardware select **Light** and a 30 FPS limit in Settings. Music and effects have separate controls.
 
-The playable edition on Patch includes all runtime data. **Building from a clone requires ten private inputs.** Read [MISSING_ASSETS.md](MISSING_ASSETS.md) and [LICENCE-NOTES.md](LICENCE-NOTES.md) before building. Use Git LFS for the checked-in binary assets and Node 22.12 or newer.
+The playable edition on Patch includes all runtime data. **Building from a clone requires three private files.** They are the traveller’s movement sampler and the two edited sound banks. Git LFS includes the finished sculptures and textures. Read [MISSING_ASSETS.md](MISSING_ASSETS.md) and [LICENCE-NOTES.md](LICENCE-NOTES.md). Use Node 22.12 or newer.
+
+From the checkout root, supply the path to an authorised production folder containing `eldermere/`. Skip the restore command if all three files are already present.
 
 ```sh
 git lfs pull
-node tools/check-assets.mjs
+node tools/restore-assets.mjs "/path/to/authorised-production-root"
+node tools/check-assets.mjs --exact
 npm ci
 npm test
 npm run build

@@ -3,8 +3,8 @@ import {join,relative,dirname,resolve} from 'node:path'
 import {root,manifest} from './check-assets.mjs'
 
 // Pack the fitted art and edited cues together as runtime data. The build
-// never emits a source model or a standalone private sound. This is
-// packaging for the game, not a security or access-control mechanism.
+// keeps this pack identical when the sculptures and textures come from
+// Git LFS. Packaging does not provide access control.
 const types={mp3:'audio/mpeg',jpg:'image/jpeg',webp:'image/webp',glb:'model/gltf-binary'}
 const binary=manifest.filter(({path})=>!path.endsWith('.js'))
 const key='virtual:eldermere-plates'
@@ -73,7 +73,7 @@ export function plateUrl(i){
       }
     },
     generateBundle(){
-      for(const entry of binary)if(!used.has(entry.path))this.error('Unbound private input '+entry.path)
+      for(const entry of binary)if(!used.has(entry.path))this.error('Unbound edition input '+entry.path)
     }
   }
 }
