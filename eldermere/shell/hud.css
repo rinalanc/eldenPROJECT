@@ -261,7 +261,9 @@
   border-radius:2px;
 }
 #hud[data-device="pad"] kbd {border:0;background:none;min-width:0;padding:0}
-#hud #prompt {
+/* Give the first riding control and nearby interactions the same enamel
+   finish. The browser can paint the key and ornament with the initial HUD. */
+#hud #guide button[data-key="KeyF"],#hud #prompt {
   display:inline-flex;
   position:relative;
   isolation:isolate;
@@ -276,14 +278,20 @@
   background:linear-gradient(90deg,transparent,#0b1814e6 13%,#0b1814e6 87%,transparent);
   transform:translateZ(0);
 }
-#hud #prompt::before {
+#hud #guide button[data-key="KeyF"] {
+  padding:4px clamp(14px,1.65vw,30px);
+  min-height:44px;
+  font:inherit;
+  gap:.47em;
+}
+#hud #guide button[data-key="KeyF"]::before,#hud #prompt::before {
   content:"";
   position:absolute;
   inset:0 11%;
   pointer-events:none;
   border-block:1px solid #d7b475b3;
 }
-#hud #prompt::after {
+#hud #guide button[data-key="KeyF"]::after,#hud #prompt::after {
   content:"";
   position:absolute;
   width:7px;
@@ -295,6 +303,7 @@
   left:calc(50% - 3px);
   transform:rotate(45deg);
 }
+#hud #guide button[data-key="KeyF"]:is(:hover,:focus-visible,:active),
 #hud #prompt:is(:hover,:focus-visible,:active) {color:#ffdf9a}
 #hud #prompt kbd {font-size:.72em;flex-shrink:0}
 #hud.has-prompt .hud-strip,#hud.has-prompt .hud-touch-note {display:none}
