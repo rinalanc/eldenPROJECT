@@ -1,4 +1,17 @@
 {
   "project": "blendi/eldermere",
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "channel": "private",
+  "files": "dist",
+  "recipe": {
+    "test": {
+      "move_keys": [
+        "KeyW"
+      ]
+    },
+    "players": {
+      "min": 1,
+      "max": 1
+    }
+  }
 }

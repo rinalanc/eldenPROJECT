@@ -1,0 +1,43 @@
+@import '@fontsource-variable/cinzel/index.css';
+@import '@fontsource/im-fell-english/latin-400.css';
+@import '@fontsource/im-fell-english/latin-400-italic.css';
+:root {
+  color-scheme:dark;
+  --caps:"Cinzel Variable", Georgia, serif;
+  --story:"IM Fell English", Georgia, serif;
+  --gold:#d5b77b;
+  --bone:#efe3c6;
+  --ink:#111816;
+  --edge:clamp(16px,3vmin,40px);
+  color:var(--bone);
+  background:var(--ink);
+  font-family:var(--story);
+  -webkit-tap-highlight-color:transparent;
+}
+* {box-sizing:border-box}
+html,body,#page,#veil {width:100%; height:100%; margin:0; padding:0; overflow:hidden}
+body {overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#page,#veil {position:fixed;inset:0}
+#page {display:block;outline:none;touch-action:none}
+#veil {pointer-events:none;isolation:isolate}
+#veil.open {pointer-events:auto}
+button, input, select {font:inherit;color:inherit}
+button {border:0;background:transparent;cursor:pointer;touch-action:manipulation}
+button:disabled {cursor:default}
+button:focus-visible,[tabindex]:focus-visible {outline:1px solid var(--gold);outline-offset:4px}
+[hidden] {display:none!important}
+.reduce-motion *, .reduce-motion *::after, .reduce-motion *::before {
+  scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important
+}
+#failure,#renew {position:fixed;inset:0;z-index:99;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  min-height:0;overflow:auto;background:radial-gradient(ellipse at center,#1c241e 0%,#0a1110f8 80%);padding:clamp(12px,5vh,55px) 6vw;color:var(--bone)}
+#failure h1,#renew h2 {font:500 clamp(22px,4.4vmin,48px)/1.2 var(--caps);letter-spacing:.08em;margin:.35em 0 0}
+#failure p,#renew p {font:400 clamp(17px,2.6vmin,26px)/1.35 var(--story);margin:1em auto;max-width:38ch}
+#failure button,#renew button {font:600 clamp(12px,1.75vmin,19px)/1.4 var(--caps);letter-spacing:.08em;color:var(--gold);padding:12px 14px;min-height:44px;border-block:1px solid #a7834e66}
+#failure button:is(:hover,:focus-visible),#renew button:is(:hover,:focus-visible) {color:#fff5d2;border-color:currentColor}
+#renew .options {display:flex;gap:12px 22px;justify-content:center;flex-wrap:wrap}
+@media(max-height:350px){#renew img,#failure img {display:none}}
+#veil::after {content:attr(data-destination);position:fixed;inset:0;z-index:90;pointer-events:none;display:grid;place-items:center;box-sizing:border-box;padding:clamp(86px,16vh,146px) 12px 0;letter-spacing:.12em;text-align:center;font:500 clamp(15px,3.2vh,25px)/1.2 var(--caps);color:var(--bone);background:url('../shell/seal.svg') center 45% / auto clamp(40px,8vh,75px) no-repeat,radial-gradient(ellipse at center,#1c241e,#0a1110);opacity:0;transition:opacity .34s ease-in-out}
+#veil.turning::after {opacity:1;transition:none}
+
+[data-input=pad] #veil :is(button,select,input,[tabindex]):focus{outline:1px solid #efcf92;outline-offset:3px}

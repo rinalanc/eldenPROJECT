@@ -1,0 +1,376 @@
+/* The outside rules, title and tabs belong to the same book as Settings.
+   Keep those and Back in reach while the inner leaf scrolls. */
+#guidebook {
+  --gb-brass: var(--gold, #d5b77b);
+  --gb-paper: #fff1ce;
+  --gb-muted: #c4c2ac;
+  --gb-rule: #d9b57450;
+  --gb-line: #d9b57429;
+  --gb-caps: var(--caps, 'Cinzel Variable', Georgia, serif);
+  --gb-text: var(--story, 'IM Fell English', Georgia, serif);
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  height: 100dvh;
+  display: grid;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  place-items: center;
+  padding: max(12px, 3vh, env(safe-area-inset-top)) max(12px, 3vw, env(safe-area-inset-right))
+    max(12px, 3vh, env(safe-area-inset-bottom)) max(12px, 3vw, env(safe-area-inset-left));
+  overflow: hidden;
+  overscroll-behavior: contain;
+  color-scheme: dark;
+  color: var(--bone, #efe3c6);
+  font: 400 clamp(17px, min(1.52vw, 2.52dvh), 25px)/1.25 var(--gb-text);
+  text-align: left;
+  text-shadow: 0 1px 3px #060909;
+  background: radial-gradient(ellipse at 50% 44%, #0b1411a3, #070c0af2);
+  cursor: default;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+#guidebook, #guidebook * { box-sizing: border-box; }
+#guidebook[hidden], #guidebook [hidden] { display: none !important; }
+#guidebook :is(button, h2, h3, dl, dt, dd, p) { margin: 0; padding: 0; }
+#guidebook button {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  text-shadow: inherit;
+  touch-action: manipulation;
+}
+#guidebook button:focus-visible,
+#guidebook[data-device=pad] button:focus,
+#guidebook .gb-sheet:focus-visible {
+  outline: 2px solid var(--gb-paper);
+  outline-offset: -2px;
+}
+#guidebook .gb-sheet:focus-visible { outline: 1px solid var(--gb-rule); }
+#guidebook .gb-frame {
+  position: relative;
+  width: min(100%, 65em);
+  height: min(100%, 35em);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: .55em 2.35em .36em;
+  border: 1px solid #a18758;
+  background:
+    radial-gradient(ellipse at 50% -10%, #38463a85, transparent 70%),
+    linear-gradient(115deg, #101a17, #101714 59%, #0a110f);
+  box-shadow: 0 25px 108px #020604b5, inset 0 0 90px #050a0880;
+}
+#guidebook .gb-frame::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--gb-rule);
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, var(--gb-brass) 46%, transparent 50%) left top,
+    linear-gradient(225deg, var(--gb-brass) 46%, transparent 50%) right top,
+    linear-gradient(45deg, var(--gb-brass) 46%, transparent 50%) left bottom,
+    linear-gradient(315deg, var(--gb-brass) 46%, transparent 50%) right bottom;
+  background-repeat: no-repeat;
+  background-size: 8px 8px;
+}
+#guidebook .gb-mast, #guidebook .gb-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.06em;
+  padding: 1em 0 .8em;
+  color: var(--gb-brass);
+}
+#guidebook h2 {
+  color: var(--gb-paper);
+  font: 510 2.05em/1.12 var(--gb-caps);
+  text-transform: uppercase;
+  letter-spacing: .146em;
+  text-indent: .146em;
+}
+#guidebook :is(.gb-mast, .gb-end) svg { width: min(23%,9.45em); height: auto; min-width: 0; }
+#guidebook :is(.gb-mast, .gb-end) svg:last-child { transform: scaleX(-1); }
+#guidebook [role=tablist] {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  border-block: 1px solid var(--gb-rule);
+}
+#guidebook [role=tab] {
+  position: relative;
+  color: var(--gb-muted);
+  font: 570 .84em/1.21 var(--gb-caps);
+  letter-spacing: .106em;
+  text-indent: .106em;
+  min-height: max(44px,3.24em);
+}
+#guidebook [role=tab][aria-selected=true] {
+  color: var(--gb-paper);
+  background: linear-gradient(0deg,#cfb36c1c,transparent 90%);
+  box-shadow: inset 0 -2px 0 var(--gb-brass);
+}
+#guidebook [role=tab][aria-selected=true]::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: .12em;
+  width: .44em;
+  height: .44em;
+  background: var(--gb-brass);
+  transform: translateX(-50%) rotate(45deg);
+}
+#guidebook button:hover { color: var(--gb-paper); }
+#guidebook .gb-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: max(44px,3.1em);
+  border-top: 1px solid var(--gb-rule);
+}
+#guidebook .gb-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .74em;
+  padding: 0 .68em;
+  min-height: 44px;
+  font: 565 .88em/1.3 var(--gb-caps);
+  letter-spacing: .095em;
+}
+#guidebook .gb-back svg { width: 1.9em; height: .95em; color: var(--gb-brass); }
+#guidebook .gb-hint {
+  display: flex;
+  gap: .36em;
+  align-items: center;
+  color: var(--gb-muted);
+  font-size: .91em;
+}
+#guidebook .gb-hint > :last-child { margin-left: .75em; }
+#guidebook .gb-hint:not([data-scroll]) .gb-swipe { display: none; }
+#guidebook .gb-swipe { font-style: italic; }
+
+#guidebook .gb-sheet {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #ae905daa transparent;
+  mask-image: linear-gradient(transparent, #000 .82em, #000 calc(100% - .82em), transparent);
+}
+#guidebook .gb-page {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.07fr) minmax(0,1fr);
+  align-content: center;
+  min-height: 100%;
+  gap: 2.15em;
+  padding: .86em .18em;
+}
+#guidebook .gb-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.32em;
+  justify-content: center;
+}
+#guidebook h3 {
+  display: flex;
+  gap: .85em;
+  align-items: center;
+  font: 630 .83em/1.4 var(--gb-caps);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gb-brass);
+}
+#guidebook h3::after {
+  content: '';
+  flex: 1;
+  height: .49em;
+  background: linear-gradient(45deg,transparent 24%,var(--gb-brass) 24% 76%,transparent 76%)
+    left center / .33em .33em no-repeat,
+    linear-gradient(to right,var(--gb-rule),transparent) left center / 100% 1px no-repeat;
+}
+#guidebook dl { margin-top: .27em; }
+#guidebook dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .46em;
+  min-height: 2.1em;
+  padding-block: .18em;
+}
+#guidebook dl > div + div { border-top: 1px solid var(--gb-line); }
+#guidebook dd {
+  display: flex;
+  align-items: center;
+  gap: .2em;
+  text-align: right;
+  color: var(--gb-brass);
+}
+#guidebook dd small { font-size: .81em; padding-inline: .05em; }
+#guidebook kbd {
+  display: inline-grid;
+  place-items: center;
+  padding: .13em .38em;
+  min-width: 1.77em;
+  min-height: 1.71em;
+  margin: 0;
+  border: 1px solid #caae7599;
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  color: var(--gb-paper);
+  background: linear-gradient(180deg, #d2bb8115, #d2bb8105);
+  font: 615 .76em/1.14 var(--gb-caps);
+  letter-spacing: .025em;
+  text-transform: none;
+  white-space: nowrap;
+}
+#guidebook .pad-glyph { display: inline-flex; vertical-align: middle; color: var(--gb-brass); }
+#guidebook .pad-glyph svg { display: block; width: 1.35em; height: 1.35em; }
+#guidebook .gb-middle {
+  display: flex;
+  flex-direction: column;
+  gap: .8em;
+  justify-content: center;
+}
+#guidebook .gb-middle p {
+  text-align: center;
+  text-wrap: balance;
+  margin-top: .85em;
+  color: var(--gb-muted);
+  font-style: italic;
+  font-size: .94em;
+  line-height: 1.3;
+}
+#guidebook .gb-plate { width: 100%; max-height: 11.3em; color: var(--gb-brass); }
+#guidebook #gb-keyboard .gb-plate { max-height: 9.65em; }
+#guidebook .gb-ink { fill: var(--ink, #111816); }
+
+#guidebook .gb-credits {
+  display: grid;
+  grid-template-columns: 1fr 1.75fr;
+  gap: 3.15em;
+  padding: 1.65em 1.68em 1em 1em;
+}
+#guidebook [role=tablist][hidden] + .gb-sheet { border-top: 1px solid var(--gb-rule); }
+#guidebook .gb-frontispiece {
+  position: sticky;
+  top: 1.65em;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: var(--gb-caps);
+}
+#guidebook .gb-frontispiece > div {
+  position: relative;
+  width: min(72%,12.3em,30dvh);
+  padding: 5px;
+  border: 1px solid var(--gb-brass);
+  border-radius: 52%;
+  box-shadow: 0 0 0 4px #151d16, 0 0 0 5px var(--gb-rule), 0 5px 40px #0006;
+}
+#guidebook .gb-frontispiece > div::before,
+#guidebook .gb-frontispiece > div::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: .52em;
+  height: .52em;
+  background: var(--gb-brass);
+  border: 2px solid #151d16;
+  transform: translate(-50%,-50%) rotate(45deg);
+}
+#guidebook .gb-frontispiece > div::before { top: -2px; }
+#guidebook .gb-frontispiece > div::after { top: calc(100% + 2px); }
+#guidebook .gb-frontispiece img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 310/412;
+  object-fit: cover;
+  border-radius: 52%;
+  border: 1px solid #ba955b;
+}
+#guidebook .gb-frontispiece strong {
+  font-size: 1.72em;
+  letter-spacing: .078em;
+  font-weight: 500;
+  margin-top: .76em;
+}
+#guidebook .gb-frontispiece span {
+  color: var(--gb-brass);
+  margin-top: 1.6em;
+  font-size: .76em;
+  letter-spacing: .1em;
+}
+#guidebook .gb-frontispiece b { font: 400 1.25em/1.65 var(--gb-text); }
+#guidebook .gb-roll { line-height: 1.44; overflow-wrap: anywhere; }
+#guidebook .gb-roll p { margin-top: .45em; }
+#guidebook .gb-roll p + h3 { margin-top: 1.65em; }
+#guidebook .gb-fine { font-size: .91em; font-style: italic; color: var(--gb-muted); }
+
+@media (max-width: 1100px) {
+  #guidebook .gb-frame { padding-inline: 1.4em; }
+  #guidebook .gb-page { gap: 1.32em; }
+}
+@media (max-width: 940px) {
+  #guidebook .gb-frame { max-width: 46em; height: min(100%,48em); }
+  #guidebook .gb-page { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.3em 2.1em; }
+  #guidebook .gb-middle {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 2.1em;
+    align-items: center;
+  }
+  #guidebook .gb-middle p { text-align: left; text-wrap: pretty; margin-top: .42em; }
+  #guidebook .gb-column { justify-content: start; }
+  #guidebook .gb-credits { gap: 1.8em; padding-inline: .46em .85em; }
+  #guidebook .gb-frontispiece strong { font-size: 1.32em; }
+  #guidebook .gb-frontispiece span { font-size: .7em; }
+}
+@media (max-width: 700px) {
+  #guidebook { padding-inline: max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-right)); }
+  #guidebook .gb-mast { padding: .82em 0 .72em; }
+  #guidebook h2 { font-size: 1.68em; }
+  #guidebook [role=tab] { letter-spacing: .04em; font-size: .8em; }
+  #guidebook [role=tab] span { display: none; }
+  #guidebook .gb-page, #guidebook .gb-middle { gap: 1.1em; }
+}
+@media (max-width: 610px) {
+  #guidebook { padding-block: max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom)); }
+  #guidebook .gb-frame { max-width: 25.5em; height: min(100%,60em); padding-inline: 1.12em; }
+  #guidebook .gb-page, #guidebook .gb-middle { grid-template-columns: minmax(0,1fr); }
+  #guidebook .gb-page { padding-inline: .38em .6em; }
+  #guidebook .gb-plate, #guidebook #gb-keyboard .gb-plate { max-height: 8.4em; }
+  #guidebook .gb-middle p { text-align: center; text-wrap: balance; }
+  #guidebook .gb-foot { min-height: 46px; }
+  #guidebook .gb-credits { display: block; }
+  #guidebook .gb-frontispiece { position: static; margin-bottom: 1.5em; }
+  #guidebook .gb-frontispiece > div { max-width: 8.6em; }
+  #guidebook .gb-frontispiece span { margin-top: .65em; }
+  #guidebook .gb-hint { font-size: .81em; }
+  #guidebook .gb-back { gap: .48em; padding-inline: .24em; }
+}
+@media (max-width: 370px) {
+  #guidebook .gb-frame { padding-inline: .92em; }
+  #guidebook [role=tablist] { grid-template-columns: 1fr 1.18fr .76fr; }
+  #guidebook [role=tab] { font-size: .73em; letter-spacing: 0; }
+  #guidebook .gb-hint:not([data-mode^=touch]) { display: none; }
+  #guidebook .gb-page { padding-inline: 0 .32em; }
+}
+@media (max-height: 570px) {
+  #guidebook { padding-block: max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-bottom)); }
+  #guidebook .gb-frame { padding-block: 6px; }
+  #guidebook .gb-mast { padding: .48em 0; }
+  #guidebook h2 { font-size: 1.48em; }
+  #guidebook .gb-foot { min-height: 44px; }
+  #guidebook .gb-plate, #guidebook #gb-keyboard .gb-plate { max-height: 7.35em; }
+  #guidebook .gb-credits { padding-block: 1em; }
+  #guidebook .gb-frontispiece { position: static; }
+}

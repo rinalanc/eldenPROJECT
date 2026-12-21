@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="173" height="157" viewBox="0 0 173 157">
+  <filter id="fleck" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".83" numOctaves="2" seed="37" stitchTiles="stitch"/>
+    <feColorMatrix values=".66 .25 .09 0 0 .66 .25 .09 0 0 .66 .25 .09 0 0 0 0 0 0 1"/>
+  </filter>
+  <path d="M0 0h173v157H0z" filter="url(#fleck)"/>
+</svg>

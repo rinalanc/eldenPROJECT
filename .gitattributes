@@ -1,10 +1,7 @@
-# Text has LF line endings in git and in every clone, so a build is the same on any computer,
-# and an edit on Windows only changes the lines it means to.
+# Keep checked-in source consistent across platforms.
 * text=auto eol=lf
 
-# Big files go in Git LFS: git keeps a small pointer, and Patch keeps the file.
-# Other text files over 5 MB belong there too: git lfs track "<file>".
-
+# Use Git LFS for eligible binary assets. Private inputs stay ignored.
 # Images
 *.[pP][nN][gG] filter=lfs diff=lfs merge=lfs -text
 *.[jJ][pP][gG] filter=lfs diff=lfs merge=lfs -text

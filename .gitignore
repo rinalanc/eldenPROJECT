@@ -1,43 +1,108 @@
-# Secrets: once pushed, it takes a rewrite to get them out.
+# Local configuration, credentials, generated output and test captures
 .env
 .env.*
-!.env.example
 *.pem
-
-# Builds and what they need. Builds go in a release, with pch publish, not in the repo.
-# A leading slash means at the top only, so a source folder with the same name further down stays.
+*.p12
+*.key
+*.pfx
+.npmrc
+.pch*/
+node_modules/
 /dist/
 /build/
 /out/
 /target/
-/bin/Debug/
-/bin/Release/
-/obj/
-node_modules/
+/coverage/
+/playwright-report/
+/test-results/
+/qa/
+/captures/
+.vite/
+.cache/
 __pycache__/
 .venv/
-
-# Godot
-.godot/
-
-# Unity
-/[Ll]ibrary/
-/[Tt]emp/
-/[Ll]ogs/
-/[Uu]ser[Ss]ettings/
-
-# Unreal
-/Binaries/
-/Intermediate/
-/Saved/
-/DerivedData/
-
-# Blender's backups
-*.blend1
-*.blend2
-
-# Editors and systems
 .idea/
 .DS_Store
 Thumbs.db
 *.log
+*.map
+*.bak
+*.orig
+*~
+
+# Work files, supplied references and privately licensed source
+.private/
+private/
+raw/
+references/
+refs/
+[Mm]ixamo/
+[Ss]onniss/
+*-capture.json
+*[Ss]treet[Cc]urves*
+*[Cc]lub[Cc]urves*
+*.[zZ][iI][pP]
+*.7[zZ]
+*.[rR][aA][rR]
+*.tar
+*.tar.gz
+*.[bB][lL][eE][nN][dD]*
+*.[fF][bB][xX]*
+*.[bB][vV][hH]*
+*.[gG][lL][tT][fF]
+*.[gG][lL][bB]*
+*.[oO][bB][jJ]
+*.[bB][iI][nN]
+*.[mM][pP]4
+*.[wW][eE][bB][mM]
+*.[mM][oO][vV]
+*.[wW][aA][vV]*
+*.[pP][cC][mM]
+*.[fF]32
+*.[aA][iI][fF]
+*.[aA][iI][fF][fF]
+*.[fF][lL][aA][cC]
+*.[oO][gG][gG]
+*.[mM]4[aA]
+*.[mM][pP]3*
+*.[pP][nN][gG]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[wW][eE][bB][pP]
+*.[pP][sS][dD]
+*.[tT][iI][fF][fF]
+*.[eE][xX][rR]
+
+# The release's original models, artwork and in-game photographs
+!/eldermere/assets/listener.glb
+!/eldermere/assets/votive.glb
+!/eldermere/people/rowan-bay.bin
+!/eldermere/assets/compass.jpg
+!/eldermere/assets/dawn.jpg
+!/eldermere/world/south/moon-basin.webp
+!/eldermere/ink/map-plates/*.webp
+!/eldermere/ink/openings/*.webp
+!/eldermere/ink/panel/traveller.webp
+!/eldermere/shell/front/watching-sky.webp
+
+# Original and CC0 sound edits
+!/eldermere/assets/firelight.mp3
+!/eldermere/assets/mill.mp3
+!/eldermere/assets/paddles.mp3
+!/eldermere/assets/river.mp3
+!/eldermere/assets/sluice.mp3
+!/eldermere/assets/southern-road.mp3
+!/eldermere/assets/wind.mp3
+
+# Keep these last. The preflight also scans staged blobs and LFS pointers.
+**/stride.js.*
+/eldermere/assets/eldermere-hearth.mp3
+/eldermere/assets/hart-glass.jpg
+/eldermere/assets/hearths.webp
+/eldermere/assets/lancets.jpg
+/eldermere/assets/raven.glb
+/eldermere/assets/rowan-tread.mp3
+/eldermere/assets/skyglass.jpg
+/eldermere/assets/vesper.glb
+/eldermere/people/stride.js
+/eldermere/world/bindings.webp

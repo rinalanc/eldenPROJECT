@@ -1,0 +1,422 @@
+/* The four corners belong to the player. Keep the engraving visible between them. */
+#hud {
+  --bone:#fff0ce;
+  --foil:#edca88;
+  --night:#0d1915;
+  --edge:clamp(16px,2.4vw,56px);
+  --top:max(env(safe-area-inset-top,0px),clamp(14px,2.5vh,38px));
+  --bottom:max(calc(env(safe-area-inset-bottom,0px) + 10px),clamp(22px,4.2vh,54px));
+  --left:max(calc(env(safe-area-inset-left,0px) + 10px),var(--edge));
+  --right:max(calc(env(safe-area-inset-right,0px) + 10px),var(--edge));
+  --face:'IM Fell English',Georgia,serif;
+  --title:'Cinzel Variable',Georgia,serif;
+  --shadow:0 1px 3px #060c09,0 2px 8px #060c09,0 0 14px #07120e;
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  color:var(--bone);
+  font:400 clamp(17px,1.22vw,23px)/1.25 var(--face);
+  text-shadow:var(--shadow);
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+  isolation:isolate;
+}
+#hud *,#hud *::before,#hud *::after {box-sizing:border-box}
+#hud[hidden],#hud [hidden],#hud.hud-paused,#veil.open #hud,
+#veil.cinematic #hud,#hud.hud-filming {display:none!important}
+#hud button {
+  color:inherit;
+  font:inherit;
+  text-shadow:inherit;
+  border:none;
+  background:none;
+  margin:0;
+  padding:0;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:.6em;
+  touch-action:manipulation;
+  pointer-events:auto;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:opacity .25s,color .18s,background-color .18s;
+}
+#hud button:focus-visible {outline:2px solid var(--foil);outline-offset:3px;color:white}
+#hud svg {display:block;max-width:100%;height:auto;flex-shrink:0}
+#hud .hud-top {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  position:absolute;
+  z-index:3;
+  top:var(--top);
+  left:var(--left);
+  right:var(--right);
+}
+#hud .hud-compass,#hud .hud-actions {position:relative;flex:none}
+#hud .hud-compass::before,#hud .hud-actions::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-115% -55%;
+  background:radial-gradient(ellipse,#08120fb0,#09140f58 39%,transparent 70%);
+}
+#hud .hud-compass {
+  width:clamp(58px,4.35vw,86px);
+  aspect-ratio:1;
+  color:var(--foil);
+  margin:3px 0 0;
+  transition:opacity .5s;
+}
+#hud .hud-compass svg {width:100%;filter:drop-shadow(0 1px 2px #07100c)}
+#hud .hud-eye,#hud .hud-dial {position:absolute;inset:0}
+#hud .hud-dial {--bearing:0rad;transform:rotate(var(--bearing))}
+#hud .hud-dial b {
+  position:absolute;
+  top:0;
+  left:50%;
+  font:640 clamp(11px,.83vw,15px)/1 var(--title);
+  transform:translate(-50%,-46%) rotate(calc(-1 * var(--bearing)));
+  color:var(--bone);
+}
+#hud .hud-eye {color:var(--bone)}
+#hud .hud-actions {
+  display:flex;
+  isolation:isolate;
+  align-items:center;
+  gap:clamp(3px,.56vw,12px);
+  margin-top:2px;
+}
+#hud .hud-actions::before {inset:-135% -45% -104%;background:radial-gradient(ellipse,#07120fcc,#0a14106b 45%,transparent 72%)}
+#hud .hud-actions button {
+  position:relative;
+  height:clamp(45px,3.08vw,59px);
+  aspect-ratio:1;
+  color:var(--bone);
+}
+#hud .hud-actions button > svg {
+  width:clamp(23px,1.7vw,32px);
+  filter:drop-shadow(0 1px 2px #030a07) drop-shadow(1px 1px 5px #09130f);
+  transition:transform .23s ease;
+}
+#hud .hud-actions button::after {
+  content:"";
+  position:absolute;
+  bottom:1px;
+  width:4px;
+  height:4px;
+  background:var(--foil);
+  opacity:0;
+  transform:rotate(45deg);
+  transition:opacity .2s;
+}
+#hud .hud-actions button:is(:hover,:focus-visible,:active) {color:#ffda92}
+#hud .hud-actions button:is(:hover,:focus-visible)::after {opacity:1}
+#hud .hud-actions button:is(:hover,:focus-visible) > svg {transform:translateY(-2px)}
+#hud #audio[aria-pressed="true"] .hud-strike,
+#hud #audio[aria-pressed="false"] .hud-ring {display:none}
+#hud .hud-tip {
+  position:absolute;
+  top:calc(100% + 7px);
+  left:50%;
+  transform:translate(-50%,-2px);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:6px 11px;
+  background:#0e1b18f0;
+  border-block:1px solid #d0aa6b88;
+  color:var(--bone);
+  font:400 16px/1.25 var(--face);
+  white-space:nowrap;
+  pointer-events:none;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .16s,transform .16s,visibility 0s .18s;
+}
+#hud .hud-actions button:last-child .hud-tip {left:auto;right:0;transform:translateY(-2px)}
+#hud .hud-actions button:focus-visible .hud-tip {visibility:visible;opacity:1;transition-delay:0s}
+@media (hover:hover) {
+  #hud:not([data-device="touch"]) .hud-actions button:hover .hud-tip {visibility:visible;opacity:1;transition-delay:.21s}
+}
+
+/* A thin line of illumination behind words keeps them legible over bright skies. */
+#hud #notice {
+  position:absolute;
+  top:max(calc(var(--top) + 47px),11vh);
+  left:50%;
+  width:min(700px,84vw);
+  transform:translate(-50%,6px);
+  text-align:center;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .45s,transform .48s,visibility 0s .48s;
+}
+#hud #notice::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-54% -19% -61%;
+  background:radial-gradient(ellipse,#0b1713ce 7%,#0a14108f 34%,transparent 70%);
+}
+#hud #notice.visible {opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+#hud .hud-flourish {display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:7px;color:var(--foil)}
+#hud .hud-flourish svg {width:14px}
+#hud .hud-flourish::before,#hud .hud-flourish::after {
+  content:"";width:clamp(53px,7.2vw,105px);height:1px;
+  background:linear-gradient(90deg,transparent,#efca85);
+}
+#hud .hud-flourish::after {transform:scaleX(-1)}
+#hud #notice > span {
+  display:block;
+  font:555 clamp(21px,1.95vw,36px)/1.2 var(--title);
+  letter-spacing:.07em;
+  text-wrap:balance;
+}
+#hud #notice > i {display:block;font-size:clamp(18px,1.36vw,25px);text-wrap:balance;margin:.36em auto 0;max-width:47ch}
+#hud #notice > i:empty {display:none}
+#hud .hud-toast {
+  display:flex;
+  align-items:center;
+  position:absolute;
+  top:calc(var(--top) + clamp(74px,5.6vw,109px));
+  left:var(--left);
+  gap:14px;
+  width:min(378px,75vw);
+  padding:12px 24px 12px 14px;
+  border-left:1px solid #e4bc73a8;
+  background:linear-gradient(90deg,#0d1b17ed 5%,#0d1b17b0 66%,transparent);
+  opacity:0;
+  visibility:hidden;
+  transform:translateX(-7px);
+  transition:opacity .32s,transform .34s,visibility 0s .34s;
+}
+#hud:not(.has-notice) .hud-toast.visible {opacity:1;visibility:visible;transform:none;transition-delay:0s}
+#hud .hud-toast > svg {width:24px;color:var(--foil)}
+#hud .hud-toast b {display:block;color:var(--foil);letter-spacing:.08em;font:620 clamp(13px,1vw,18px)/1.3 var(--title)}
+#hud .hud-toast span:not(:empty) {display:block;margin-top:3px;font-size:clamp(16px,1.19vw,20px)}
+
+/* One low register for guidance, a single stronger cue for an encounter. */
+#hud .hud-foot {
+  position:absolute;
+  left:var(--left);
+  right:var(--right);
+  bottom:var(--bottom);
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+  gap:12px;
+}
+#hud kbd {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:1.44em;
+  min-height:1.44em;
+  margin:0;
+  color:var(--foil);
+  font:650 .78em/1 var(--title);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+#hud .pad-glyph {display:inline-grid;place-items:center;color:inherit;font-size:1.15em}
+#hud .pad-glyph svg {height:1.25em;width:1.25em;filter:drop-shadow(0 1px 2px #07110e)}
+#hud .hud-strip {
+  position:relative;
+  display:flex;
+  flex-wrap:wrap;
+  gap:2px clamp(18px,1.85vw,43px);
+  align-items:center;
+  justify-content:center;
+  animation:none;
+  transition:opacity .55s,visibility 0s;
+}
+#hud .hud-strip::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-68% -26%;
+  pointer-events:none;
+  background:radial-gradient(ellipse,#091610d9,#0b171391 42%,transparent 72%);
+}
+#hud .hud-strip > * {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  white-space:nowrap;
+  gap:.47em;
+}
+#hud .hud-strip button:hover {color:var(--foil)}
+#hud .hud-strip button kbd,#hud #prompt kbd {
+  border:1px solid #daba7999;
+  min-width:1.8em;
+  min-height:1.8em;
+  text-align:center;
+  padding:2px;
+  color:var(--foil);
+  background:#101f19aa;
+  border-radius:2px;
+}
+#hud[data-device="pad"] kbd {border:0;background:none;min-width:0;padding:0}
+#hud #prompt {
+  display:inline-flex;
+  position:relative;
+  isolation:isolate;
+  gap:14px;
+  padding:10px clamp(25px,3.6vw,78px);
+  max-width:100%;
+  min-height:52px;
+  font:400 clamp(20px,1.43vw,27px)/1.18 var(--face);
+  text-align:center;
+  text-wrap:balance;
+  color:#fff2d3;
+  background:linear-gradient(90deg,transparent,#0b1814e6 13%,#0b1814e6 87%,transparent);
+  transform:translateZ(0);
+}
+#hud #prompt::before {
+  content:"";
+  position:absolute;
+  inset:0 11%;
+  pointer-events:none;
+  border-block:1px solid #d7b475b3;
+}
+#hud #prompt::after {
+  content:"";
+  position:absolute;
+  width:7px;
+  height:7px;
+  background:var(--foil);
+  border:1px solid #fff2ba;
+  box-shadow:0 0 0 2px #19221a;
+  top:-3px;
+  left:calc(50% - 3px);
+  transform:rotate(45deg);
+}
+#hud #prompt:is(:hover,:focus-visible,:active) {color:#ffdf9a}
+#hud #prompt kbd {font-size:.72em;flex-shrink:0}
+#hud.has-prompt .hud-strip,#hud.has-prompt .hud-touch-note {display:none}
+#hud.hud-quiet .hud-compass,#hud.hud-quiet .hud-actions:not(:hover,:focus-within) {opacity:.78}
+#hud .hud-actions {transition:opacity .4s}
+#hud.hud-quiet .hud-strip:not(:hover,:focus-within) {opacity:.68}
+#hud.hud-quiet:is([data-mode="walk"],[data-mode="mounted"],[data-mode="library"]) .hud-strip:not(:hover,:focus-within),
+#hud.hud-quiet .hud-touch-note {
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .75s,visibility 0s .75s;
+}
+#hud.hud-hints-off .hud-advice,#hud.hud-hints-off .hud-touch-note,
+#hud.hud-hints-off:not([data-mode="guided"],[data-mode="following"]) #guide,
+#hud.hud-hints-off #aloft:not(:has(button)) {display:none}
+#hud:is([data-mode="mill"],[data-mode="armillary"],[data-mode="study"],[data-mode="reading"],[data-mode="transit"]) .hud-compass {visibility:hidden}
+#hud.has-notice .hud-strip:not(#turn) {visibility:hidden;opacity:0}
+
+/* Buttons sit outside the steering thumb's natural resting place. */
+#hud #touch {display:flex;justify-content:flex-end;align-items:center;gap:9px;width:100%}
+#hud #touch button {
+  --size:clamp(52px,9.2vmin,69px);
+  font:400 clamp(15px,2.2vmin,18px)/1.06 var(--face);
+  width:var(--size);
+  height:var(--size);
+  flex:none;
+  border-radius:50%;
+  box-shadow:0 2px 8px #06120e55,inset 0 0 0 3px #0b1712ac;
+  border:1px solid #eed194bf;
+  background:radial-gradient(circle,#263228b5,#0c1815d9 70%);
+}
+#hud #touch [data-lift] {
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  touch-action:none;
+  font-size:14px;
+}
+#hud #touch [data-lift] svg {width:21px;color:var(--foil)}
+#hud #touch button:is(:active,.held) {
+  background:#805627e6;
+  border-color:#ffe7af;
+  box-shadow:inset 0 0 0 3px #3e281b9c;
+  color:#fff7e4;
+}
+#hud .hud-touch-note {
+  margin-right:auto;
+  max-width:12em;
+  font:italic 17px/1.16 var(--face);
+  text-wrap:balance;
+}
+#hud .hud-stick {
+  position:fixed;
+  left:0;
+  top:0;
+  pointer-events:none;
+  border-radius:50%;
+  border:1px solid #ffe5a587;
+  box-shadow:inset 0 0 0 5px #101a156b,0 1px 3px #09100ba8;
+  background:#08151052;
+  display:grid;
+  place-items:center;
+}
+#hud .hud-stick::before,#hud .hud-stick i {
+  width:12px;height:12px;border-radius:50%;grid-area:1/1;
+}
+#hud .hud-stick::before {content:"";border:1px solid #f2ca828c}
+#hud .hud-stick i {
+  width:41%;
+  height:41%;
+  background:#fff1ce8f;
+  border:1px solid var(--bone);
+  box-shadow:0 0 7px #0c1814b3;
+}
+#hud .hud-stick.extended {border-color:#f6ce80}
+#hud .hud-stick.extended i {background:#edc378ca}
+#hud .hud-stick.hud-right {opacity:.52}
+#hud:has(.hud-left:not([hidden])) .hud-touch-note {visibility:hidden}
+#hud[data-device="touch"] #prompt {padding-inline:36px;min-height:50px}
+#hud[data-device="touch"] {--bottom:max(calc(env(safe-area-inset-bottom,0px) + 13px),3.3vh)}
+@media (max-width:760px) {
+  #hud {--edge:13px;--top:max(calc(env(safe-area-inset-top,0px) + 6px),10px)}
+  #hud .hud-compass {width:51px;margin-top:6px}
+  #hud .hud-actions {gap:1px}
+  #hud .hud-actions button {height:44px}
+  #hud #notice {top:calc(var(--top) + 67px);width:min(92vw,600px)}
+  #hud #notice > span {font-size:clamp(18px,4.6vw,24px);letter-spacing:.047em}
+  #hud #notice > i {font-size:clamp(16px,4.2vw,19px)}
+  #hud .hud-strip {gap:0 16px;font-size:16px}
+  #hud .hud-strip .hud-advice:not(:first-child) {display:none}
+  #hud #touch {gap:7px}
+  #hud .hud-touch-note {max-width:8em;font-size:16px}
+  #hud #prompt {font-size:clamp(18px,4.5vw,22px);gap:11px}
+}
+@media (max-width:460px) {
+  #hud .hud-actions button > svg {width:22px}
+  #hud .hud-strip .hud-advice {display:none}
+  #hud:not(.hud-hints-off) #turn .hud-advice:first-child {display:inline-flex}
+  #hud #touch:has([data-lift]:not([hidden])) .hud-touch-note {display:none}
+  #hud .hud-toast {width:calc(100% - var(--left) - var(--right));padding-block:10px}
+  #hud .hud-actions button:nth-last-child(2) .hud-tip {left:auto;right:-12px;transform:none}
+}
+@media (max-height:500px) {
+  #hud {--top:max(env(safe-area-inset-top,0px),5px);--bottom:max(env(safe-area-inset-bottom,0px),9px)}
+  #hud .hud-compass {width:46px;margin-top:6px}
+  #hud .hud-actions button {height:44px}
+  #hud .hud-actions button > svg {width:22px}
+  #hud .hud-foot {gap:5px}
+  #hud #touch button {--size:48px}
+  #hud #notice {top:calc(var(--top) + 50px);width:min(600px,88vw)}
+  #hud #notice > span {font-size:19px}
+  #hud #notice > i {font-size:16px;margin-top:2px}
+  #hud .hud-flourish {margin-bottom:4px}
+  #hud .hud-flourish svg {width:10px}
+  #hud #prompt,#hud[data-device="touch"] #prompt {padding-block:7px;min-height:44px}
+  #hud .hud-toast {top:calc(var(--top) + 51px);padding-block:7px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #hud *,#hud *::before,#hud *::after {transition:none!important}
+}
+#hud.hud-reduced *,#hud.hud-reduced *::before,#hud.hud-reduced *::after {transition:none!important}
+@media (forced-colors:active) {
+  #hud button,#hud #notice,#hud .hud-toast,#hud .hud-strip {background:Canvas;color:CanvasText;text-shadow:none}
+  #hud button {outline:1px solid ButtonText}
+}

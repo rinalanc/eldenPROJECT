@@ -1,0 +1,24 @@
+/* The ordinary gold prompt is the only ornament the Library adds. */
+.reading-room #guide [data-key="KeyF"],
+.reading-room #touch [data-key="KeyF"] {display:none}
+
+.reading-room.following #guide > span,
+.reading-room.following #touch i {display:none}
+
+.reading-room.following footer {
+  justify-content:end;
+  background:linear-gradient(transparent,#120d0b40)
+}
+.reading-room.following #touch {justify-content:end}
+.reading-room.following #guide {animation:none;opacity:.67}
+.reading-room.following #guide:hover {opacity:1}
+.reading-room.reading #guide,
+.reading-room.reading #touch,
+.reading-room #hud:has(#prompt:not([hidden])) #touch {visibility:hidden}
+.reading-room.reading footer {background:none}
+@media (pointer:coarse) {
+  .reading-room #prompt {bottom:max(27px,5.4vh); padding-inline:22px}
+}
+@media(max-width:470px){
+  .reading-room #prompt {font-size:clamp(17px,5.2vw,21px);white-space:nowrap}
+}
