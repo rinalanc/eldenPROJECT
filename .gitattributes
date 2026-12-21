@@ -1,6 +1,9 @@
 # Keep checked-in source consistent across platforms.
 * text=auto eol=lf
 
+# The title seal's exact bytes determine its filename in the playable edition.
+/eldermere/shell/seal.svg -text !eol whitespace=cr-at-eol
+
 # Use Git LFS for eligible binary assets. Private inputs stay ignored.
 # Images
 *.[pP][nN][gG] filter=lfs diff=lfs merge=lfs -text
