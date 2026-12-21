@@ -1,10 +1,10 @@
 import './journal.css'
+import {showPlate} from '../ink/plate.js'
 import {padGlyph} from './gamepad.js'
 
 // Reuse the opening engravings. Only the plate on the open leaf is fetched.
 const plates = import.meta.glob(['../ink/openings/*.webp','../ink/map-plates/*.webp'],{eager:true,query:'?url',import:'default'})
-function illustration(entry) {
-  const key = entry.site==='vault' ? 'cave' : entry.site
+function illustration(key) {
   return plates['../ink/openings/'+key+'.webp'] || plates['../ink/map-plates/'+key+'.webp']
 }
 
@@ -97,7 +97,7 @@ export function makeJournal(root,{onBack,onMap,onTravel,chronicle}) {
         </div>
         <div class="ej-sheet ej-leaf">
           <div class="ej-art">
-            <div class="ej-print"><img alt="" draggable="false">${bell}</div>
+            <div class="ej-print"><span class="plate-mini" aria-hidden="true" hidden></span><img alt="" draggable="false">${bell}</div>
             <div class="ej-ribbon" aria-hidden="true"></div>
             <div class="ej-seal" aria-hidden="true">${eye}</div>
           </div>
@@ -208,8 +208,8 @@ export function makeJournal(root,{onBack,onMap,onTravel,chronicle}) {
       current(button,n===group)
     })
     const number = at+1
-    const src = illustration(entry)
-    if(image.getAttribute('src')!==src) image.src = src
+    const subject = entry.site==='vault' ? 'cave' : entry.site
+    showPlate(image,subject,illustration(subject))
     leaf.dataset.entry = entry.id
     leaf.classList.toggle('ej-done',entry.done)
     get('ribbon').textContent = (number>=10?'X':'')+roman[number%10]

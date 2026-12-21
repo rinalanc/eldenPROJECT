@@ -2,6 +2,7 @@ import {byId,destinations,distance,here,nearest,north,point,position,ride,routeL
 import {frame} from './map-frame.js'
 import {makePan} from './map-pan.js'
 import './map.css'
+import {showPlate} from './plate.js'
 
 export const atlasMark='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7l9-3 8 3 9-3v21l-9 3-8-3-9 3zM12 4v5m0 12v4M20 7v4m0 12v5"/><path d="M7 18l7-3 4-4 2 4 5-3m-4-1 4 1-1 4"/></svg>'
 const plates=import.meta.glob(['./map-plates/*.webp','./openings/*.webp'],{eager:true,query:'?url',import:'default'})
@@ -100,8 +101,8 @@ export function makeMap(root,onBack) {
     get('#smallprint').textContent=near?'You are here'+(labels.complete?'  ·  '+labels.label:''):labels.label+'  ·  '+range
     get('#nameplate').textContent=title
     get('#inscription').textContent=verse
-    const pic=get('#picture'),src=preview(id)
-    if(pic.getAttribute('src')!==src)pic.src=src
+    const pic=get('#picture')
+    showPlate(pic,id,preview(id))
     pic.alt=title
     get('.road-route').setAttribute('d',routeLine(route?.points))
     get('#journey').hidden=!route

@@ -26,6 +26,20 @@ button {border:0;background:transparent;cursor:pointer;touch-action:manipulation
 button:disabled {cursor:default}
 button:focus-visible,[tabindex]:focus-visible {outline:1px solid var(--gold);outline-offset:4px}
 [hidden] {display:none!important}
+/* Share one sheet across the two books. Keep a zero-size reference on
+   the shell so a closed book never drops the sheet from the image cache. */
+#veil::before {content:""; position:absolute; width:0; height:0; pointer-events:none}
+#veil::before, .plate-mini::before {background:url('./miniatures.webp') no-repeat}
+/* Match object-fit: cover on the full plate, even on narrow atlas leaves. */
+.plate-mini {
+  position:absolute; inset:0; overflow:hidden; container-type:size;
+  pointer-events:none;
+}
+.plate-mini::before {
+  content:""; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:100%; width:max(100cqw, 177.778cqh); aspect-ratio:16/9;
+  background-size:700% 400%; background-position:var(--plate)
+}
 .reduce-motion *, .reduce-motion *::after, .reduce-motion *::before {
   scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important
 }

@@ -54,6 +54,7 @@ export function frame(world) {
     <div class="atl-info">
       <div class="atl-heading"><span id="atl-leaf-name"></span><span id="unlocked"></span></div>
       <figure class="atl-photo">
+        <span class="plate-mini" aria-hidden="true" hidden></span>
         <img id="picture" alt="" draggable="false"/>
         <span class="atl-frame" aria-hidden="true"></span>
       </figure>
