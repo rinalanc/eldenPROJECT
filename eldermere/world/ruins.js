@@ -225,6 +225,7 @@ function causeway({studio,nav,dress,camera,land}) {
   // shine through the centre of the vault from the far end of the road.
   shadow.quad([-3.37,4,-90.35],[3.37,4,-90.35],[3.37,11.73,-90.35],[-3.37,11.73,-90.35],0x121113);
   const dusk = studio.material('dusk',new THREE.MeshBasicMaterial({color:0x080709,transparent:true,depthWrite:false,fog:false}));
+  dusk.userData.firstRide=true;
   const haze = studio.mount(shadow,dusk,'Shadow within the vault',105,false);
   haze.userData.noShadow = true;
   studio.flows.push(()=>{

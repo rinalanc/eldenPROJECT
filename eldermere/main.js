@@ -79,13 +79,13 @@ export async function boot({ui,chronicle,canvas,survey}) {
     // looking around, with no new pointerdown to release a guided view.
     if (ui.ready && (rites.vision.age >= 0 || rites.vision.ascent)) rites.interrupt()
   },heroModel:await pilgrim},paint)
+  const glade = makeGlade({...setup,people})
   shareRigs(scene,submit)
   linkShadows(renderer,scene,camera,press.target)
   submit = null
 
   await paint()
   const rites = makeRites({...setup,canvas,people,heavens,world})
-  const glade = makeGlade({...setup,people})
 
   let t=0,last=0,w=1,h=1,sampling=1,lastPoll=0
   const perf=createPerformance({renderer,camera,canvas,press,mirror,ink,prefs,

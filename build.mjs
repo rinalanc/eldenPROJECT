@@ -6,7 +6,14 @@ import {root,manifest} from './tools/check-assets.mjs'
 import {makeEdition} from './tools/edition.mjs'
 
 process.chdir(root)
-await build({root})
+try {
+  await build({root})
+} catch (error) {
+  if (!error?.message?.startsWith('Eldermere preflight stopped.')) throw error
+  // Keep the list of local files and the restoration guide in view.
+  console.error(error.message)
+  process.exit(1)
+}
 const dir=join(root,'dist')
 const file=(p)=>readFileSync(p,'utf8')
 const credits=file('Credits.md')

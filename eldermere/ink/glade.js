@@ -108,6 +108,8 @@ function rain(scene,rand) {
       }
     `,
   })
+  // This pass is submitted even while the pool is dry.
+  mat.userData.firstRide=true
   const particles=new THREE.Points(geo,mat)
   particles.name='The hart’s golden drinking drops'
   particles.frustumCulled=false

@@ -30,6 +30,8 @@ export async function createPeople({scene,camera,renderer,world,ink,audio,ui,onL
     bell:ink({color:0xffffff,vertexColors:true,kind:'gold',side:THREE.DoubleSide,hatch:.71,emissive:0xe69a45,emissiveIntensity:.147}),
     glint:new THREE.MeshBasicMaterial({vertexColors:true})
   }
+  // The dew and the guard hairs share this finish, with distinct rigs.
+  materials.glint.userData.firstRide=true
   const mare=palfrey(group,materials.horse), hero=invest(heroModel?pilgrim(group,materials.cloth,true):traveler(group,materials.cloth),ink,heroModel)
   await paint()
   const position=hero.root.position, mount=mare.root.position
